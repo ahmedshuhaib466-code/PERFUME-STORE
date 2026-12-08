@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE SCENTIVA | Premium Perfumes</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>
+        <a href="index.html">THE SCENTIVA</a>
+    </h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">My Cart 🛒</a>
+    </nav>
+</header>
+
+<section class="welcome">
+    <h1>Welcome to THE SCENTIVA</h1>
+
+    <p>Discover Your Signature Scent</p>
+
+    <p>
+        Explore our collection of authentic premium fragrances.
+    </p>
+
+    <a href="shop.html">Explore Collection</a>
+</section>
+
+<section class="products">
+
+    <div class="product-card">
+
+        <img src="afnan.jpeg"
+             alt="Afnan Supremacy Collector Edition">
+
+        <h2>Afnan Supremacy Collector Edition</h2>
+
+        <p>Rs. 19,000</p>
+
+        <a href="product.html">View Product</a>
+
+        <button onclick="addToCart('Afnan Supremacy Collector Edition', 19000)">
+            Add to Cart
+        </button>
+
+    </div>
+
+    <div class="product-card">
+
+        <img src="rebel.jpeg"
+             alt="Afnan 9PM Rebel">
+
+        <h2>Afnan 9PM Rebel</h2>
+
+        <p>Rs. 14,000</p>
+
+        <a href="rebel.html">View Product</a>
+
+        <button onclick="addToCart('Afnan 9PM Rebel', 14000)">
+            Add to Cart
+        </button>
+
+    </div>
+
+    <div class="product-card">
+
+        <img src="Hawasice.jpeg"
+        alt="Rasasi Hawas Chrome">
+        
+          <h2>Rasasi Hawas Chrome</h2>
+        <p>Rs 11,500</p>
+
+        <a href="hawas.html">View Product</a>
+
+        <button onclick="addToCart('Rasasi Hawas Chrome', 0)">
+            Add to Cart
+        </button>
+
+    </div>
+<!-- VULCAN FEU -->
+<div class="product-card">
+    <img src="vulcan feu.jpeg"
+         alt="Vulcan Feu Perfume"
+         class="product-image">
+
+    <h3>Vulcan Feu</h3>
+
+    <p class="price"> Rs 12,500</p>
+
+    <a href="vulcan.html" class="view-btn">
+    View Product
+</a>
+
+    <button onclick="addToCart('Vulcan Feu', 12500)">
+        Add to Cart
+    </button>
+</div>
+</section>
+
+<footer>
+    <h3>THE SCENTIVA</h3>
+
+    <p>Authentic Fragrances. Exceptional Experiences.</p>
+
+    <p>WhatsApp: 0762315834</p>
+
+    <p>© 2026 THE SCENTIVA. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function addToCart(name, price) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existingProduct = cart.find(function(product) {
+        return product.name === name;
+    });
+
+    if (existingProduct) {
+
+        existingProduct.quantity =
+            (existingProduct.quantity || 1) + 1;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+
+}
+
+</script>
+
+</body>
+</html>
